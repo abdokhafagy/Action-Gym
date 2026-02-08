@@ -1,0 +1,36 @@
+@inject ActionGym.Services.ThemeService ThemeService
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+
+<button class="btn btn-link text-light p-0" @onclick="ToggleTheme" title="@L["ToggleTheme"]">
+    @if (ThemeService.IsDarkTheme())
+    {
+        <i class="bi bi-sun-fill fs-5"></i>
+    }
+    else
+    {
+        <i class="bi bi-moon-fill fs-5"></i>
+    }
+</button>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        ThemeService.ThemeChanged += OnThemeChanged;
+        await ThemeService.InitializeAsync();
+    }
+
+    private async Task ToggleTheme()
+    {
+        await ThemeService.ToggleThemeAsync();
+    }
+
+    private void OnThemeChanged()
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        ThemeService.ThemeChanged -= OnThemeChanged;
+    }
+}

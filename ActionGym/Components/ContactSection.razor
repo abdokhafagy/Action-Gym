@@ -1,0 +1,151 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@using ActionGym.Models
+@using System.ComponentModel.DataAnnotations
+
+<section id="contact" class="py-5 bg-body-secondary">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["ContactHeading"]</h2>
+            <p class="lead text-body-secondary">@L["ContactSubtitle"]</p>
+        </div>
+        
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        @if (messageSent)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                @L["MessageSent"]
+                            </div>
+                        }
+                        
+                        <EditForm Model="@contactForm" OnValidSubmit="HandleSubmit">
+                            <DataAnnotationsValidator />
+                            
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold">@L["NameLabel"]</label>
+                                <InputText id="name" class="form-control form-control-lg" @bind-Value="contactForm.Name" />
+                                <ValidationMessage For="@(() => contactForm.Name)" class="text-danger" />
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">@L["EmailLabel"]</label>
+                                <InputText id="email" type="email" class="form-control form-control-lg" @bind-Value="contactForm.Email" />
+                                <ValidationMessage For="@(() => contactForm.Email)" class="text-danger" />
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label fw-semibold">@L["PhoneLabel"]</label>
+                                <InputText id="phone" type="tel" class="form-control form-control-lg" @bind-Value="contactForm.Phone" />
+                                <ValidationMessage For="@(() => contactForm.Phone)" class="text-danger" />
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="goal" class="form-label fw-semibold">@L["FitnessGoalLabel"]</label>
+                                <InputSelect id="goal" class="form-select form-select-lg" @bind-Value="contactForm.FitnessGoal">
+                                    <option value="">-- @L["FitnessGoalLabel"] --</option>
+                                    <option value="WeightLoss">@L["GoalWeightLoss"]</option>
+                                    <option value="MuscleGain">@L["GoalMuscleGain"]</option>
+                                    <option value="Strength">@L["GoalStrength"]</option>
+                                    <option value="General">@L["GoalGeneral"]</option>
+                                    <option value="Other">@L["GoalOther"]</option>
+                                </InputSelect>
+                                <ValidationMessage For="@(() => contactForm.FitnessGoal)" class="text-danger" />
+                            </div>
+                            
+                            <button type="submit" class="btn btn-warning w-100 btn-lg fw-bold" disabled="@isSubmitting">
+                                @if (isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                    @L["Loading"]
+                                }
+                                else
+                                {
+                                    <i class="bi bi-send-fill me-2"></i>
+                                    @L["SendMessage"]
+                                }
+                            </button>
+                        </EditForm>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="mb-4">
+                    <h4 class="fw-bold mb-4">@L["ContactInfo"]</h4>
+                    
+                    <div class="d-flex gap-3 mb-4">
+                        <a href="https://wa.me/1234567890" target="_blank" class="btn btn-success btn-lg flex-fill">
+                            <i class="bi bi-whatsapp me-2"></i>
+                            @L["WhatsAppUs"]
+                        </a>
+                        <a href="tel:+1234567890" class="btn btn-primary btn-lg flex-fill">
+                            <i class="bi bi-telephone-fill me-2"></i>
+                            @L["CallUs"]
+                        </a>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <i class="bi bi-geo-alt-fill text-warning fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">@L["Address"]</h6>
+                                    <p class="mb-0 text-body-secondary">@L["AddressText"]</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-3">
+                                <i class="bi bi-envelope-fill text-warning fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">@L["Email"]</h6>
+                                    <p class="mb-0 text-body-secondary">@L["EmailText"]</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-telephone-fill text-warning fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">@L["Phone"]</h6>
+                                    <p class="mb-0 text-body-secondary">@L["PhoneText"]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3">@L["OpeningHours"]</h6>
+                            <p class="mb-2"><i class="bi bi-clock-fill text-warning me-2"></i>@L["Weekdays"]</p>
+                            <p class="mb-0"><i class="bi bi-clock-fill text-warning me-2"></i>@L["Weekends"]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private ContactFormModel contactForm = new();
+    private bool isSubmitting = false;
+    private bool messageSent = false;
+    
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        
+        // Simulate API call
+        await Task.Delay(1500);
+        
+        isSubmitting = false;
+        messageSent = true;
+        contactForm = new ContactFormModel();
+        
+        // Hide message after 5 seconds
+        await Task.Delay(5000);
+        messageSent = false;
+    }
+}

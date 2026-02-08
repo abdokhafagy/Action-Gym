@@ -1,0 +1,8 @@
+/* NavMenu scoped styles - minimal overrides, let Bootstrap handle navbar layout */
+
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Bootstrap's navbar-expand-lg handles the responsive collapse at 992px.
+   No custom media query override needed here. */

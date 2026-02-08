@@ -1,0 +1,57 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@using ActionGym.Models
+
+<div class="card h-100 shadow-sm border-0 trainer-card">
+    <div class="card-body text-center p-4">
+        <div class="trainer-image-wrapper mb-3">
+            <img src="@Trainer.ImageUrl" 
+                 alt="@(IsArabic ? Trainer.NameAr : Trainer.Name)" 
+                 class="trainer-image rounded-circle border border-3 border-warning" 
+                 loading="lazy" 
+                 width="150" 
+                 height="150">
+        </div>
+        <h5 class="card-title fw-bold mb-2">
+            @(IsArabic ? Trainer.NameAr : Trainer.Name)
+        </h5>
+        <span class="badge bg-warning text-dark mb-2">
+            @(IsArabic ? Trainer.SpecialtyAr : Trainer.Specialty)
+        </span>
+        <p class="text-body-secondary small mb-3">
+            <i class="bi bi-star-fill text-warning"></i>
+            @Trainer.YearsExperience @L["YearsExperience"]
+        </p>
+        
+        @if (Trainer.SocialLinks.Any())
+        {
+            <div class="social-links d-flex gap-2 justify-content-center">
+                @if (Trainer.SocialLinks.ContainsKey("instagram"))
+                {
+                    <a href="@Trainer.SocialLinks["instagram"]" target="_blank" class="btn btn-sm btn-outline-dark">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                }
+                @if (Trainer.SocialLinks.ContainsKey("twitter"))
+                {
+                    <a href="@Trainer.SocialLinks["twitter"]" target="_blank" class="btn btn-sm btn-outline-dark">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                }
+                @if (Trainer.SocialLinks.ContainsKey("linkedin"))
+                {
+                    <a href="@Trainer.SocialLinks["linkedin"]" target="_blank" class="btn btn-sm btn-outline-dark">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public TrainerModel Trainer { get; set; } = new();
+    
+    [Parameter]
+    public bool IsArabic { get; set; }
+}

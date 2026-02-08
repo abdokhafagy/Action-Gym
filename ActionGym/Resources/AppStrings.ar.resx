@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <!-- Site Meta -->
+  <data name="SiteTitle" xml:space="preserve">
+    <value>أكشن جيم - أطلق قوتك</value>
+  </data>
+  <data name="SiteDescription" xml:space="preserve">
+    <value>برامج تدريب احترافية لتحويل جسمك ونمط حياتك</value>
+  </data>
+  
+  <!-- Navigation -->
+  <data name="NavHome" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>عن الجيم</value>
+  </data>
+  <data name="NavPrograms" xml:space="preserve">
+    <value>البرامج</value>
+  </data>
+  <data name="NavCoaches" xml:space="preserve">
+    <value>المدربون</value>
+  </data>
+  <data name="NavGallery" xml:space="preserve">
+    <value>المعرض</value>
+  </data>
+  <data name="NavTestimonials" xml:space="preserve">
+    <value>آراء العملاء</value>
+  </data>
+  <data name="NavPricing" xml:space="preserve">
+    <value>الأسعار</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="NavBMI" xml:space="preserve">
+    <value>حاسبة كتلة الجسم</value>
+  </data>
+  
+  <!-- Hero Section -->
+  <data name="HeroTitle" xml:space="preserve">
+    <value>أطلق قوتك في أكشن جيم</value>
+  </data>
+  <data name="HeroSubtitle" xml:space="preserve">
+    <value>برامج تدريب احترافية لتحويل جسمك ونمط حياتك</value>
+  </data>
+  <data name="StartFreeTrial" xml:space="preserve">
+    <value>ابدأ تجربة مجانية</value>
+  </data>
+  <data name="JoinNow" xml:space="preserve">
+    <value>انضم الآن</value>
+  </data>
+  
+  <!-- About Section -->
+  <data name="AboutHeading" xml:space="preserve">
+    <value>عن أكشن جيم</value>
+  </data>
+  <data name="AboutSubtitle" xml:space="preserve">
+    <value>تحولك يبدأ من هنا</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>في أكشن جيم، نؤمن بأن اللياقة البدنية هي أكثر من مجرد تمرين - إنها نمط حياة. مع أحدث المعدات والمدربين المعتمدين ومجتمع محفز، نمكنك من تحقيق أهداف اللياقة البدنية وتحويل حياتك.</value>
+  </data>
+  <data name="CertifiedTrainers" xml:space="preserve">
+    <value>مدربون معتمدون</value>
+  </data>
+  <data name="ModernEquipment" xml:space="preserve">
+    <value>معدات حديثة</value>
+  </data>
+  <data name="FlexibleMemberships" xml:space="preserve">
+    <value>عضويات مرنة</value>
+  </data>
+  <data name="MotivationalEnvironment" xml:space="preserve">
+    <value>بيئة محفزة</value>
+  </data>
+  
+  <!-- Programs Section -->
+  <data name="ProgramsHeading" xml:space="preserve">
+    <value>برامجنا التدريبية</value>
+  </data>
+  <data name="ProgramsSubtitle" xml:space="preserve">
+    <value>حوّل جسمك مع برامج يقودها خبراء</value>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>اعرف المزيد</value>
+  </data>
+  
+  <!-- Program Names -->
+  <data name="BodybuildingProgram" xml:space="preserve">
+    <value>كمال الأجسام</value>
+  </data>
+  <data name="BodybuildingDescription" xml:space="preserve">
+    <value>ابنِ كتلة عضلية ونحت جسمك المثالي مع برنامجنا المكثف لكمال الأجسام</value>
+  </data>
+  <data name="FatLossProgram" xml:space="preserve">
+    <value>برنامج حرق الدهون</value>
+  </data>
+  <data name="FatLossDescription" xml:space="preserve">
+    <value>احرق الدهون بكفاءة واحصل على جسم نحيف ومشدود مع تغذية وتمارين مخصصة</value>
+  </data>
+  <data name="CrossFitProgram" xml:space="preserve">
+    <value>كروس فت</value>
+  </data>
+  <data name="CrossFitDescription" xml:space="preserve">
+    <value>تدريب وظيفي عالي الكثافة لتعزيز القوة والقدرة على التحمل واللياقة العامة</value>
+  </data>
+  <data name="PersonalTrainingProgram" xml:space="preserve">
+    <value>تدريب شخصي</value>
+  </data>
+  <data name="PersonalTrainingDescription" xml:space="preserve">
+    <value>جلسات تدريب فردية مخصصة تناسب أهدافك واحتياجاتك الخاصة</value>
+  </data>
+  <data name="BoxingProgram" xml:space="preserve">
+    <value>الملاكمة والفنون القتالية</value>
+  </data>
+  <data name="BoxingDescription" xml:space="preserve">
+    <value>تعلم تقنيات الرياضات القتالية بينما تبني القوة والسرعة والثقة</value>
+  </data>
+  <data name="YogaProgram" xml:space="preserve">
+    <value>اليوغا والإطالة</value>
+  </data>
+  <data name="YogaDescription" xml:space="preserve">
+    <value>حسّن المرونة والتوازن والوضوح الذهني من خلال جلسات اليوغا والتمدد الموجهة</value>
+  </data>
+  
+  <!-- Coaches Section -->
+  <data name="CoachesHeading" xml:space="preserve">
+    <value>تعرف على مدربينا</value>
+  </data>
+  <data name="CoachesSubtitle" xml:space="preserve">
+    <value>محترفون معتمدون ملتزمون بنجاحك</value>
+  </data>
+  <data name="YearsExperience" xml:space="preserve">
+    <value>سنوات من الخبرة</value>
+  </data>
+  
+  <!-- Gallery Section -->
+  <data name="GalleryHeading" xml:space="preserve">
+    <value>معرض التحولات</value>
+  </data>
+  <data name="GallerySubtitle" xml:space="preserve">
+    <value>نتائج حقيقية من أعضاء حقيقيين</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="FilterWeightLoss" xml:space="preserve">
+    <value>خسارة الوزن</value>
+  </data>
+  <data name="FilterMuscleGain" xml:space="preserve">
+    <value>بناء العضلات</value>
+  </data>
+  <data name="FilterStrength" xml:space="preserve">
+    <value>تدريب القوة</value>
+  </data>
+  <data name="BeforeAfter" xml:space="preserve">
+    <value>قبل وبعد</value>
+  </data>
+  
+  <!-- Testimonials Section -->
+  <data name="TestimonialsHeading" xml:space="preserve">
+    <value>آراء أعضائنا</value>
+  </data>
+  <data name="TestimonialsSubtitle" xml:space="preserve">
+    <value>قصص نجاح ملهمة</value>
+  </data>
+  <data name="MemberFor" xml:space="preserve">
+    <value>عضو منذ</value>
+  </data>
+  <data name="Months" xml:space="preserve">
+    <value>أشهر</value>
+  </data>
+  
+  <!-- Pricing Section -->
+  <data name="PricingHeading" xml:space="preserve">
+    <value>خطط العضوية</value>
+  </data>
+  <data name="PricingSubtitle" xml:space="preserve">
+    <value>اختر الخطة المثالية لرحلة لياقتك البدنية</value>
+  </data>
+  <data name="MostPopular" xml:space="preserve">
+    <value>الأكثر شعبية</value>
+  </data>
+  <data name="PerMonth" xml:space="preserve">
+    <value>/شهر</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>اختر الخطة</value>
+  </data>
+  
+  <!-- Plan Names -->
+  <data name="BasicPlan" xml:space="preserve">
+    <value>أساسي</value>
+  </data>
+  <data name="ProPlan" xml:space="preserve">
+    <value>احترافي</value>
+  </data>
+  <data name="ElitePlan" xml:space="preserve">
+    <value>نخبة</value>
+  </data>
+  
+  <!-- BMI Calculator -->
+  <data name="BMIHeading" xml:space="preserve">
+    <value>حاسبة مؤشر كتلة الجسم</value>
+  </data>
+  <data name="BMISubtitle" xml:space="preserve">
+    <value>تحقق من مؤشر كتلة جسمك</value>
+  </data>
+  <data name="WeightLabel" xml:space="preserve">
+    <value>الوزن (كجم)</value>
+  </data>
+  <data name="HeightLabel" xml:space="preserve">
+    <value>الطول (سم)</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>احسب</value>
+  </data>
+  <data name="YourBMI" xml:space="preserve">
+    <value>مؤشر كتلة جسمك</value>
+  </data>
+  <data name="BMIUnderweight" xml:space="preserve">
+    <value>نحيف</value>
+  </data>
+  <data name="BMINormal" xml:space="preserve">
+    <value>وزن طبيعي</value>
+  </data>
+  <data name="BMIOverweight" xml:space="preserve">
+    <value>زيادة وزن</value>
+  </data>
+  <data name="BMIObese" xml:space="preserve">
+    <value>سمنة</value>
+  </data>
+  <data name="RecommendedProgram" xml:space="preserve">
+    <value>البرنامج الموصى به</value>
+  </data>
+  
+  <!-- Contact Section -->
+  <data name="ContactHeading" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="ContactSubtitle" xml:space="preserve">
+    <value>ابدأ رحلة لياقتك البدنية اليوم</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="FitnessGoalLabel" xml:space="preserve">
+    <value>هدف اللياقة</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>إرسال الرسالة</value>
+  </data>
+  <data name="MessageSent" xml:space="preserve">
+    <value>شكراً لك! تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.</value>
+  </data>
+  <data name="WhatsAppUs" xml:space="preserve">
+    <value>راسلنا عبر واتساب</value>
+  </data>
+  <data name="CallUs" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  
+  <!-- Fitness Goals -->
+  <data name="GoalWeightLoss" xml:space="preserve">
+    <value>خسارة الوزن</value>
+  </data>
+  <data name="GoalMuscleGain" xml:space="preserve">
+    <value>بناء العضلات</value>
+  </data>
+  <data name="GoalStrength" xml:space="preserve">
+    <value>تدريب القوة</value>
+  </data>
+  <data name="GoalGeneral" xml:space="preserve">
+    <value>لياقة عامة</value>
+  </data>
+  <data name="GoalOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  
+  <!-- Footer -->
+  <data name="FooterAbout" xml:space="preserve">
+    <value>حوّل جسمك وأطلق قوتك مع مرافق أكشن جيم عالمية المستوى ومدربينا الخبراء.</value>
+  </data>
+  <data name="QuickLinks" xml:space="preserve">
+    <value>روابط سريعة</value>
+  </data>
+  <data name="ContactInfo" xml:space="preserve">
+    <value>معلومات الاتصال</value>
+  </data>
+  <data name="FollowUs" xml:space="preserve">
+    <value>تابعنا</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>جميع الحقوق محفوظة.</value>
+  </data>
+  <data name="OpeningHours" xml:space="preserve">
+    <value>ساعات العمل</value>
+  </data>
+  <data name="Weekdays" xml:space="preserve">
+    <value>الإثنين - الجمعة: 6:00 ص - 10:00 م</value>
+  </data>
+  <data name="Weekends" xml:space="preserve">
+    <value>السبت - الأحد: 8:00 ص - 8:00 م</value>
+  </data>
+  
+  <!-- Gallery -->
+  <data name="Before" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="After" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  
+  <!-- BMI Recommendations -->
+  <data name="BMIRecommendUnderweight" xml:space="preserve">
+    <value>نوصي ببرنامج تدريب القوة وبناء العضلات لمساعدتك على اكتساب وزن صحي.</value>
+  </data>
+  <data name="BMIRecommendNormal" xml:space="preserve">
+    <value>رائع! حافظ على لياقتك مع برامج تدريب القوة أو الكروس فت.</value>
+  </data>
+  <data name="BMIRecommendOverweight" xml:space="preserve">
+    <value>برنامج حرق الدهون مع الإرشاد الغذائي يمكن أن يساعدك على الوصول لوزن صحي.</value>
+  </data>
+  <data name="BMIRecommendObese" xml:space="preserve">
+    <value>برنامج حرق الدهون الشامل مع التدريب الشخصي مثالي لرحلة تحولك.</value>
+  </data>
+  
+  <!-- Misc UI -->
+  <data name="BackToTop" xml:space="preserve">
+    <value>العودة للأعلى</value>
+  </data>
+  <data name="ToggleTheme" xml:space="preserve">
+    <value>تبديل المظهر</value>
+  </data>
+  <data name="AddressText" xml:space="preserve">
+    <value>١٢٣ شارع اللياقة، المدينة، الولاية ١٢٣٤٥</value>
+  </data>
+  <data name="PhoneText" xml:space="preserve">
+    <value>+20 (110) 031-2510</value>
+  </data>
+  <data name="EmailText" xml:space="preserve">
+    <value>abdelrhmankhafagyy@gmail.com</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  
+  <!-- Common -->
+  <data name="Loading" xml:space="preserve">
+    <value>جاري التحميل...</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>مطلوب</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>اختياري</value>
+  </data>
+</root>

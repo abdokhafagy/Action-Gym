@@ -1,0 +1,75 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject ActionGym.Services.LanguageService LanguageService
+@using ActionGym.Models
+
+<section id="coaches" class="py-5 bg-body-secondary">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["CoachesHeading"]</h2>
+            <p class="lead text-body-secondary">@L["CoachesSubtitle"]</p>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            @foreach (var (trainer, index) in Trainers.Select((t, i) => (t, i)))
+            {
+                <div class="col" data-aos="zoom-in" data-aos-delay="@((index * 100).ToString())">
+                    <TrainerCard Trainer="@trainer" IsArabic="@LanguageService.IsArabic()" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<TrainerModel> Trainers = new()
+    {
+        new() {
+            Name = "Mike Johnson",
+            NameAr = "مايك جونسون",
+            Specialty = "Bodybuilding & Strength",
+            SpecialtyAr = "كمال الأجسام والقوة",
+            ImageUrl = "https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&h=500&fit=crop&crop=faces",
+            YearsExperience = 12,
+            SocialLinks = new() {
+                { "instagram", "https://instagram.com" },
+                { "twitter", "https://twitter.com" }
+            }
+        },
+        new() {
+            Name = "Sarah Martinez",
+            NameAr = "سارة مارتينيز",
+            Specialty = "Yoga & Wellness",
+            SpecialtyAr = "اليوغا والعافية",
+            ImageUrl = "https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=500&fit=crop&crop=faces",
+            YearsExperience = 8,
+            SocialLinks = new() {
+                { "instagram", "https://instagram.com" },
+                { "linkedin", "https://linkedin.com" }
+            }
+        },
+        new() {
+            Name = "David Chen",
+            NameAr = "ديفيد تشين",
+            Specialty = "CrossFit & HIIT",
+            SpecialtyAr = "كروس فت والتدريب عالي الكثافة",
+            ImageUrl = "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=400&h=500&fit=crop&crop=faces",
+            YearsExperience = 10,
+            SocialLinks = new() {
+                { "instagram", "https://instagram.com" },
+                { "twitter", "https://twitter.com" }
+            }
+        },
+        new() {
+            Name = "Emma Wilson",
+            NameAr = "إيما ويلسون",
+            Specialty = "Boxing & MMA",
+            SpecialtyAr = "الملاكمة والفنون القتالية",
+            ImageUrl = "https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=400&h=500&fit=crop&crop=faces",
+            YearsExperience = 9,
+            SocialLinks = new() {
+                { "instagram", "https://instagram.com" },
+                { "linkedin", "https://linkedin.com" }
+            }
+        }
+    };
+}

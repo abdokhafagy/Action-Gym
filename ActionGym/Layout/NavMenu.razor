@@ -1,0 +1,94 @@
+﻿@inject IJSRuntime JS
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+
+<nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark bg-opacity-75">
+    <div class="container">
+        <!-- Logo/Brand -->
+        <a class="navbar-brand fw-bold fs-4" href="#" @onclick="@(() => ScrollToSection("hero"))" @onclick:preventDefault>
+            <i class="bi bi-lightning-charge-fill text-warning"></i>
+            <span class="text-warning">Action</span> Gym
+        </a>
+        
+        <!-- Mobile Toggle Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("hero"))" @onclick:preventDefault>
+                        @L["NavHome"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("about"))" @onclick:preventDefault>
+                        @L["NavAbout"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("programs"))" @onclick:preventDefault>
+                        @L["NavPrograms"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("coaches"))" @onclick:preventDefault>
+                        @L["NavCoaches"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("gallery"))" @onclick:preventDefault>
+                        @L["NavGallery"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("testimonials"))" @onclick:preventDefault>
+                        @L["NavTestimonials"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("pricing"))" @onclick:preventDefault>
+                        @L["NavPricing"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="#" @onclick="@(() => ScrollToSection("contact"))" @onclick:preventDefault>
+                        @L["NavContact"]
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Right side: Theme Toggle + Language Switcher -->
+            <div class="d-flex align-items-center gap-2">
+                <ThemeToggle />
+                <LanguageSwitcher />
+            </div>
+        </div>
+    </div>
+</nav>
+
+@code {
+    private async Task ScrollToSection(string sectionId)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("scrollManager.scrollToSection", sectionId);
+            
+            // Close mobile menu if open
+            await JS.InvokeVoidAsync("eval", @"
+                const navbarCollapse = document.getElementById('navbarNav');
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse) || new bootstrap.Collapse(navbarCollapse);
+                    bsCollapse.hide();
+                }
+            ");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error scrolling to section: {ex.Message}");
+        }
+    }
+}
+

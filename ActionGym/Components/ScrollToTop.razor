@@ -1,0 +1,70 @@
+@inject IJSRuntime JS
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@implements IAsyncDisposable
+
+@if (isVisible)
+{
+    <button class="btn-scroll-to-top" @onclick="ScrollToTopAsync" title="@L["BackToTop"]">
+        <i class="bi bi-arrow-up-circle-fill"></i>
+    </button>
+}
+
+@code {
+    private bool isVisible = false;
+    private DotNetObjectReference<ScrollToTop>? dotNetReference;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                dotNetReference = DotNetObjectReference.Create(this);
+                await JS.InvokeVoidAsync("scrollManager.onScroll", dotNetReference, nameof(UpdateScrollPosition));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error initializing scroll listener: {ex.Message}");
+            }
+        }
+    }
+
+    [JSInvokable]
+    public void UpdateScrollPosition(int scrollY)
+    {
+        bool shouldShow = scrollY > 300;
+        if (shouldShow != isVisible)
+        {
+            isVisible = shouldShow;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ScrollToTopAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("scrollManager.scrollToTop");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error scrolling to top: {ex.Message}");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (dotNetReference != null)
+            {
+                await JS.InvokeVoidAsync("scrollManager.removeScrollListener");
+                dotNetReference.Dispose();
+            }
+        }
+        catch
+        {
+            // Ignore errors during disposal
+        }
+    }
+}

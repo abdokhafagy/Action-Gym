@@ -1,0 +1,137 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject IJSRuntime JS
+@using ActionGym.Models
+
+<section id="gallery" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["GalleryHeading"]</h2>
+            <p class="lead text-body-secondary">@L["GallerySubtitle"]</p>
+        </div>
+        
+        <!-- Filter Buttons -->
+        <div class="d-flex justify-content-center gap-2 mb-5 flex-wrap" data-aos="fade-up">
+            <button class="btn @(selectedFilter == null ? "btn-warning" : "btn-outline-warning")" 
+                    @onclick="@(() => FilterGallery(null))">
+                @L["FilterAll"]
+            </button>
+            <button class="btn @(selectedFilter == TransformationCategory.WeightLoss ? "btn-warning" : "btn-outline-warning")" 
+                    @onclick="@(() => FilterGallery(TransformationCategory.WeightLoss))">
+                @L["FilterWeightLoss"]
+            </button>
+            <button class="btn @(selectedFilter == TransformationCategory.MuscleGain ? "btn-warning" : "btn-outline-warning")" 
+                    @onclick="@(() => FilterGallery(TransformationCategory.MuscleGain))">
+                @L["FilterMuscleGain"]
+            </button>
+            <button class="btn @(selectedFilter == TransformationCategory.Strength ? "btn-warning" : "btn-outline-warning")" 
+                    @onclick="@(() => FilterGallery(TransformationCategory.Strength))">
+                @L["FilterStrength"]
+            </button>
+        </div>
+        
+        <!-- Gallery Grid -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var (transformation, index) in FilteredTransformations.Select((t, i) => (t, i)))
+            {
+                <div class="col" data-aos="flip-left" data-aos-delay="@((index * 50).ToString())">
+                    <div class="transformation-card position-relative overflow-hidden rounded shadow-sm cursor-pointer"
+                         @onclick="@(() => OpenModal(transformation))">
+                        <div class="row g-0">
+                            <div class="col-6">
+                                <div class="position-relative">
+                                    <img src="@transformation.BeforeImageUrl" alt="@L["Before"]" class="img-fluid" loading="lazy">
+                                    <span class="position-absolute top-0 start-0 badge bg-danger m-2">@L["Before"]</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="position-relative">
+                                    <img src="@transformation.AfterImageUrl" alt="@L["After"]" class="img-fluid" loading="lazy">
+                                    <span class="position-absolute top-0 end-0 badge bg-success m-2">@L["After"]</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-body">
+                            <p class="mb-0 fw-semibold text-center">@transformation.ClientName</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="modal fade" id="galleryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@L["BeforeAfter"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                @if (selectedTransformation != null)
+                {
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="@selectedTransformation.BeforeImageUrl" alt="@L["Before"]" class="img-fluid rounded">
+                            <p class="text-center mt-2 fw-bold">@L["Before"]</p>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="@selectedTransformation.AfterImageUrl" alt="@L["After"]" class="img-fluid rounded">
+                            <p class="text-center mt-2 fw-bold">@L["After"]</p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <h5>@selectedTransformation.ClientName</h5>
+                        <span class="badge bg-warning text-dark">@selectedTransformation.Category</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<TransformationModel> Transformations = new()
+    {
+        new() {
+            BeforeImageUrl = "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=500&fit=crop",
+            AfterImageUrl = "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=500&fit=crop",
+            ClientName = "John Doe",
+            Category = TransformationCategory.WeightLoss
+        },
+        new() {
+            BeforeImageUrl = "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=400&h=500&fit=crop",
+            AfterImageUrl = "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=500&fit=crop",
+            ClientName = "Sarah Smith",
+            Category = TransformationCategory.MuscleGain
+        },
+        new() {
+            BeforeImageUrl = "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=500&fit=crop",
+            AfterImageUrl = "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&h=500&fit=crop",
+            ClientName = "Mike Johnson",
+            Category = TransformationCategory.Strength
+        }
+    };
+    
+    private TransformationCategory? selectedFilter = null;
+    private TransformationModel? selectedTransformation = null;
+    
+    private List<TransformationModel> FilteredTransformations => 
+        selectedFilter == null 
+            ? Transformations 
+            : Transformations.Where(t => t.Category == selectedFilter).ToList();
+    
+    private async Task FilterGallery(TransformationCategory? category)
+    {
+        selectedFilter = category;
+        await Task.Delay(100);
+        await JS.InvokeVoidAsync("aosManager.refresh");
+    }
+    
+    private async Task OpenModal(TransformationModel transformation)
+    {
+        selectedTransformation = transformation;
+        await JS.InvokeVoidAsync("bootstrapInterop.showModal", "galleryModal");
+    }
+}

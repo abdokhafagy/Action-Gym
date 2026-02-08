@@ -1,0 +1,115 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject ActionGym.Services.LanguageService LanguageService
+@using ActionGym.Models
+
+<section id="testimonials" class="py-5 bg-body-secondary">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["TestimonialsHeading"]</h2>
+            <p class="lead text-body-secondary">@L["TestimonialsSubtitle"]</p>
+        </div>
+        
+        <!-- Testimonials Carousel -->
+        <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                @for (int i = 0; i < Testimonials.Count; i++)
+                {
+                    <button type="button" 
+                            data-bs-target="#testimonialsCarousel" 
+                            data-bs-slide-to="@i" 
+                            class="@(i == 0 ? "active" : "")" 
+                            aria-current="@(i == 0 ? "true" : "false")"></button>
+                }
+            </div>
+            
+            <!-- Carousel Items -->
+            <div class="carousel-inner">
+                @foreach (var (testimonial, index) in Testimonials.Select((t, i) => (t, i)))
+                {
+                    <div class="carousel-item @(index == 0 ? "active" : "")">
+                        <div class="text-center px-5 py-4">
+                            <img src="@testimonial.ImageUrl" 
+                                 alt="@(LanguageService.IsArabic() ? testimonial.ClientNameAr : testimonial.ClientName)" 
+                                 class="rounded-circle border border-3 border-warning mb-4" 
+                                 width="120" 
+                                 height="120" 
+                                 loading="lazy">
+                            <div class="mb-3">
+                                @for (int i = 0; i < testimonial.Rating; i++)
+                                {
+                                    <i class="bi bi-star-fill text-warning fs-5"></i>
+                                }
+                            </div>
+                            <blockquote class="blockquote mb-4">
+                                <p class="lead fst-italic">
+                                    "@(LanguageService.IsArabic() ? testimonial.FeedbackAr : testimonial.Feedback)"
+                                </p>
+                            </blockquote>
+                            <h5 class="fw-bold mb-2">
+                                @(LanguageService.IsArabic() ? testimonial.ClientNameAr : testimonial.ClientName)
+                            </h5>
+                            <p class="text-body-secondary">
+                                <span class="badge bg-warning text-dark">
+                                    @L["MemberFor"] @testimonial.SubscriptionMonths @L["Months"]
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-warning rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">@L["Previous"]</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-warning rounded-circle p-3" aria-hidden="true"></span>
+                <span class="visually-hidden">@L["Next"]</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<TestimonialModel> Testimonials = new()
+    {
+        new() {
+            ClientName = "Alex Turner",
+            ClientNameAr = "أليكس تيرنر",
+            ImageUrl = "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces",
+            Feedback = "Action Gym transformed my life! The trainers are professional, the equipment is top-notch, and the community is incredibly supportive. I've achieved goals I never thought possible!",
+            FeedbackAr = "أكشن جيم حول حياتي! المدربون محترفون، والمعدات من الدرجة الأولى، والمجتمع داعم بشكل لا يصدق. لقد حققت أهدافاً لم أكن أعتقد أنها ممكنة!",
+            Rating = 5,
+            SubscriptionMonths = 12
+        },
+        new() {
+            ClientName = "Maria Rodriguez",
+            ClientNameAr = "ماريا رودريغيز",
+            ImageUrl = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces",
+            Feedback = "Best gym experience ever! The personalized training programs and nutritional guidance helped me lose 30 pounds. I feel stronger and more confident than ever!",
+            FeedbackAr = "أفضل تجربة جيم على الإطلاق! برامج التدريب المخصصة والإرشادات الغذائية ساعدتني على فقدان 30 رطلاً. أشعر بقوة وثقة أكبر من أي وقت مضى!",
+            Rating = 5,
+            SubscriptionMonths = 8
+        },
+        new() {
+            ClientName = "James Wilson",
+            ClientNameAr = "جيمس ويلسون",
+            ImageUrl = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces",
+            Feedback = "The CrossFit program at Action Gym is phenomenal! I've gained incredible strength and endurance. The coaches push you to be your best while keeping it fun and safe.",
+            FeedbackAr = "برنامج الكروس فت في أكشن جيم رائع! اكتسبت قوة وقدرة على التحمل لا تصدق. المدربون يدفعونك لتكون في أفضل حالاتك مع الحفاظ على المتعة والسلامة.",
+            Rating = 5,
+            SubscriptionMonths = 15
+        },
+        new() {
+            ClientName = "Sophia Chen",
+            ClientNameAr = "صوفيا تشين",
+            ImageUrl = "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=faces",
+            Feedback = "I love the yoga and wellness programs! The instructors are knowledgeable and create such a peaceful environment. My flexibility and mental clarity have improved dramatically.",
+            FeedbackAr = "أحب برامج اليوغا والعافية! المدربون على دراية ويخلقون بيئة هادئة للغاية. تحسنت مرونتي ووضوحي الذهني بشكل كبير.",
+            Rating = 5,
+            SubscriptionMonths = 10
+        }
+    };
+}

@@ -1,0 +1,75 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject ActionGym.Services.LanguageService LanguageService
+@using ActionGym.Models
+
+<section id="programs" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["ProgramsHeading"]</h2>
+            <p class="lead text-body-secondary">@L["ProgramsSubtitle"]</p>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var (program, index) in Programs.Select((p, i) => (p, i)))
+            {
+                <div class="col" data-aos="fade-up" data-aos-delay="@((index * 100).ToString())">
+                    <ProgramCard Program="@program" IsArabic="@LanguageService.IsArabic()" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<ProgramModel> Programs = new()
+    {
+        new() {
+            Name = "Bodybuilding",
+            NameAr = "كمال الأجسام",
+            Description = "Build muscle mass and sculpt your ideal physique with our intensive bodybuilding program",
+            DescriptionAr = "ابنِ كتلة عضلية ونحت جسمك المثالي مع برنامجنا المكثف لكمال الأجسام",
+            Icon = "bi-trophy-fill",
+            ImageUrl = "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=300&fit=crop"
+        },
+        new() {
+            Name = "Fat Loss Program",
+            NameAr = "برنامج حرق الدهون",
+            Description = "Burn fat efficiently and achieve a lean, toned body with personalized nutrition and workouts",
+            DescriptionAr = "احرق الدهون بكفاءة واحصل على جسم نحيف ومشدود مع تغذية وتمارين مخصصة",
+            Icon = "bi-fire",
+            ImageUrl = "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=300&fit=crop"
+        },
+        new() {
+            Name = "CrossFit",
+            NameAr = "كروس فت",
+            Description = "High-intensity functional training to boost strength, endurance, and overall fitness",
+            DescriptionAr = "تدريب وظيفي عالي الكثافة لتعزيز القوة والقدرة على التحمل واللياقة العامة",
+            Icon = "bi-lightning-fill",
+            ImageUrl = "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=400&h=300&fit=crop"
+        },
+        new() {
+            Name = "Personal Training",
+            NameAr = "تدريب شخصي",
+            Description = "One-on-one customized training sessions tailored to your specific goals and needs",
+            DescriptionAr = "جلسات تدريب فردية مخصصة تناسب أهدافك واحتياجاتك الخاصة",
+            Icon = "bi-person-check-fill",
+            ImageUrl = "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=300&fit=crop"
+        },
+        new() {
+            Name = "Boxing / MMA",
+            NameAr = "الملاكمة والفنون القتالية",
+            Description = "Learn combat sports techniques while building strength, speed, and confidence",
+            DescriptionAr = "تعلم تقنيات الرياضات القتالية بينما تبني القوة والسرعة والثقة",
+            Icon = "bi-shield-fill-exclamation",
+            ImageUrl = "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&h=300&fit=crop"
+        },
+        new() {
+            Name = "Yoga & Stretching",
+            NameAr = "اليوغا والإطالة",
+            Description = "Improve flexibility, balance, and mental clarity through guided yoga and stretching sessions",
+            DescriptionAr = "حسّن المرونة والتوازن والوضوح الذهني من خلال جلسات اليوغا والتمدد الموجهة",
+            Icon = "bi-circle-half",
+            ImageUrl = "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop"
+        }
+    };
+}

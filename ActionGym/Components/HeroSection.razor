@@ -1,0 +1,42 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject IJSRuntime JS
+
+<section id="hero" class="hero-section min-vh-100 d-flex align-items-center position-relative">
+    <!-- Background overlay is handled by CSS -->
+    <div class="container">
+        <div class="row justify-content-center text-center text-white">
+            <div class="col-lg-10">
+                <h1 class="display-1 fw-bold mb-4" data-aos="fade-up" data-aos-delay="100">
+                    @L["HeroTitle"]
+                </h1>
+                <p class="lead fs-3 mb-5" data-aos="fade-up" data-aos-delay="200">
+                    @L["HeroSubtitle"]
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap" data-aos="fade-up" data-aos-delay="300">
+                    <button class="btn btn-warning btn-lg px-5 py-3 fw-bold" @onclick="ScrollToContact">
+                        <i class="bi bi-rocket-takeoff-fill me-2"></i>
+                        @L["StartFreeTrial"]
+                    </button>
+                    <button class="btn btn-outline-light btn-lg px-5 py-3 fw-bold" @onclick="ScrollToContact">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        @L["JoinNow"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private async Task ScrollToContact()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("scrollManager.scrollToSection", "contact");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error scrolling: {ex.Message}");
+        }
+    }
+}

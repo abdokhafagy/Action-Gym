@@ -1,0 +1,45 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+@inject ActionGym.Services.ThemeService ThemeService
+@inject ActionGym.Services.LanguageService LanguageService
+
+<div class="main-layout">
+    <NavMenu />
+    
+    <main>
+        @Body
+    </main>
+    
+    <ScrollToTop />
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                // Initialize Theme
+                await ThemeService.InitializeAsync();
+                
+                // Initialize Language
+                await LanguageService.InitializeAsync();
+                
+                // Initialize AOS (Animate on Scroll)
+                await JS.InvokeVoidAsync("aosManager.init");
+                
+                // Add navbar scroll effect
+                await JS.InvokeVoidAsync("scrollManager.addNavbarScrollEffect", "mainNavbar", 50);
+                
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error initializing layout: {ex.Message}");
+            }
+        }
+        
+        await base.OnAfterRenderAsync(firstRender);
+    }
+}

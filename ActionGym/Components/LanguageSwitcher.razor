@@ -1,0 +1,28 @@
+@inject ActionGym.Services.LanguageService LanguageService
+@inject NavigationManager Navigation
+
+<button class="btn btn-outline-light btn-sm" @onclick="ToggleLanguage">
+    @LanguageService.GetOtherLanguageDisplayName()
+</button>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await LanguageService.InitializeAsync();
+    }
+
+    private async Task ToggleLanguage()
+    {
+        try
+        {
+            await LanguageService.ToggleLanguageAsync();
+            
+            // Reload the page to apply new culture
+            Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error toggling language: {ex.Message}");
+        }
+    }
+}

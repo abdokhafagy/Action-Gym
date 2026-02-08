@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <!-- Site Meta -->
+  <data name="SiteTitle" xml:space="preserve">
+    <value>Action Gym - Unleash Your Power</value>
+  </data>
+  <data name="SiteDescription" xml:space="preserve">
+    <value>Professional fitness training programs to transform your body and lifestyle</value>
+  </data>
+  
+  <!-- Navigation -->
+  <data name="NavHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="NavPrograms" xml:space="preserve">
+    <value>Programs</value>
+  </data>
+  <data name="NavCoaches" xml:space="preserve">
+    <value>Coaches</value>
+  </data>
+  <data name="NavGallery" xml:space="preserve">
+    <value>Gallery</value>
+  </data>
+  <data name="NavTestimonials" xml:space="preserve">
+    <value>Testimonials</value>
+  </data>
+  <data name="NavPricing" xml:space="preserve">
+    <value>Pricing</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="NavBMI" xml:space="preserve">
+    <value>BMI Calculator</value>
+  </data>
+  
+  <!-- Hero Section -->
+  <data name="HeroTitle" xml:space="preserve">
+    <value>Unleash Your Power at Action Gym</value>
+  </data>
+  <data name="HeroSubtitle" xml:space="preserve">
+    <value>Professional training programs to transform your body &amp; lifestyle</value>
+  </data>
+  <data name="StartFreeTrial" xml:space="preserve">
+    <value>Start Free Trial</value>
+  </data>
+  <data name="JoinNow" xml:space="preserve">
+    <value>Join Now</value>
+  </data>
+  
+  <!-- About Section -->
+  <data name="AboutHeading" xml:space="preserve">
+    <value>About Action Gym</value>
+  </data>
+  <data name="AboutSubtitle" xml:space="preserve">
+    <value>Your Transformation Starts Here</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>At Action Gym, we believe fitness is more than just exercise—it's a lifestyle. With state-of-the-art equipment, certified trainers, and a motivational community, we empower you to achieve your fitness goals and transform your life.</value>
+  </data>
+  <data name="CertifiedTrainers" xml:space="preserve">
+    <value>Certified Trainers</value>
+  </data>
+  <data name="ModernEquipment" xml:space="preserve">
+    <value>Modern Equipment</value>
+  </data>
+  <data name="FlexibleMemberships" xml:space="preserve">
+    <value>Flexible Memberships</value>
+  </data>
+  <data name="MotivationalEnvironment" xml:space="preserve">
+    <value>Motivational Environment</value>
+  </data>
+  
+  <!-- Programs Section -->
+  <data name="ProgramsHeading" xml:space="preserve">
+    <value>Our Programs</value>
+  </data>
+  <data name="ProgramsSubtitle" xml:space="preserve">
+    <value>Transform Your Body with Expert-Led Programs</value>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>Learn More</value>
+  </data>
+  
+  <!-- Program Names -->
+  <data name="BodybuildingProgram" xml:space="preserve">
+    <value>Bodybuilding</value>
+  </data>
+  <data name="BodybuildingDescription" xml:space="preserve">
+    <value>Build muscle mass and sculpt your ideal physique with our intensive bodybuilding program</value>
+  </data>
+  <data name="FatLossProgram" xml:space="preserve">
+    <value>Fat Loss Program</value>
+  </data>
+  <data name="FatLossDescription" xml:space="preserve">
+    <value>Burn fat efficiently and achieve a lean, toned body with personalized nutrition and workouts</value>
+  </data>
+  <data name="CrossFitProgram" xml:space="preserve">
+    <value>CrossFit</value>
+  </data>
+  <data name="CrossFitDescription" xml:space="preserve">
+    <value>High-intensity functional training to boost strength, endurance, and overall fitness</value>
+  </data>
+  <data name="PersonalTrainingProgram" xml:space="preserve">
+    <value>Personal Training</value>
+  </data>
+  <data name="PersonalTrainingDescription" xml:space="preserve">
+    <value>One-on-one customized training sessions tailored to your specific goals and needs</value>
+  </data>
+  <data name="BoxingProgram" xml:space="preserve">
+    <value>Boxing / MMA</value>
+  </data>
+  <data name="BoxingDescription" xml:space="preserve">
+    <value>Learn combat sports techniques while building strength, speed, and confidence</value>
+  </data>
+  <data name="YogaProgram" xml:space="preserve">
+    <value>Yoga &amp; Stretching</value>
+  </data>
+  <data name="YogaDescription" xml:space="preserve">
+    <value>Improve flexibility, balance, and mental clarity through guided yoga and stretching sessions</value>
+  </data>
+  
+  <!-- Coaches Section -->
+  <data name="CoachesHeading" xml:space="preserve">
+    <value>Meet Our Coaches</value>
+  </data>
+  <data name="CoachesSubtitle" xml:space="preserve">
+    <value>Certified Professionals Dedicated to Your Success</value>
+  </data>
+  <data name="YearsExperience" xml:space="preserve">
+    <value>Years Experience</value>
+  </data>
+  
+  <!-- Gallery Section -->
+  <data name="GalleryHeading" xml:space="preserve">
+    <value>Transformation Gallery</value>
+  </data>
+  <data name="GallerySubtitle" xml:space="preserve">
+    <value>Real Results from Real Members</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="FilterWeightLoss" xml:space="preserve">
+    <value>Weight Loss</value>
+  </data>
+  <data name="FilterMuscleGain" xml:space="preserve">
+    <value>Muscle Gain</value>
+  </data>
+  <data name="FilterStrength" xml:space="preserve">
+    <value>Strength Training</value>
+  </data>
+  <data name="BeforeAfter" xml:space="preserve">
+    <value>Before &amp; After</value>
+  </data>
+  
+  <!-- Testimonials Section -->
+  <data name="TestimonialsHeading" xml:space="preserve">
+    <value>What Our Members Say</value>
+  </data>
+  <data name="TestimonialsSubtitle" xml:space="preserve">
+    <value>Success Stories That Inspire</value>
+  </data>
+  <data name="MemberFor" xml:space="preserve">
+    <value>Member for</value>
+  </data>
+  <data name="Months" xml:space="preserve">
+    <value>months</value>
+  </data>
+  
+  <!-- Pricing Section -->
+  <data name="PricingHeading" xml:space="preserve">
+    <value>Membership Plans</value>
+  </data>
+  <data name="PricingSubtitle" xml:space="preserve">
+    <value>Choose the Perfect Plan for Your Fitness Journey</value>
+  </data>
+  <data name="MostPopular" xml:space="preserve">
+    <value>Most Popular</value>
+  </data>
+  <data name="PerMonth" xml:space="preserve">
+    <value>/month</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>Select Plan</value>
+  </data>
+  
+  <!-- Plan Names -->
+  <data name="BasicPlan" xml:space="preserve">
+    <value>Basic</value>
+  </data>
+  <data name="ProPlan" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="ElitePlan" xml:space="preserve">
+    <value>Elite</value>
+  </data>
+  
+  <!-- BMI Calculator -->
+  <data name="BMIHeading" xml:space="preserve">
+    <value>BMI Calculator</value>
+  </data>
+  <data name="BMISubtitle" xml:space="preserve">
+    <value>Check Your Body Mass Index</value>
+  </data>
+  <data name="WeightLabel" xml:space="preserve">
+    <value>Weight (kg)</value>
+  </data>
+  <data name="HeightLabel" xml:space="preserve">
+    <value>Height (cm)</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="YourBMI" xml:space="preserve">
+    <value>Your BMI</value>
+  </data>
+  <data name="BMIUnderweight" xml:space="preserve">
+    <value>Underweight</value>
+  </data>
+  <data name="BMINormal" xml:space="preserve">
+    <value>Normal Weight</value>
+  </data>
+  <data name="BMIOverweight" xml:space="preserve">
+    <value>Overweight</value>
+  </data>
+  <data name="BMIObese" xml:space="preserve">
+    <value>Obese</value>
+  </data>
+  <data name="RecommendedProgram" xml:space="preserve">
+    <value>Recommended Program</value>
+  </data>
+  
+  <!-- Contact Section -->
+  <data name="ContactHeading" xml:space="preserve">
+    <value>Get in Touch</value>
+  </data>
+  <data name="ContactSubtitle" xml:space="preserve">
+    <value>Start Your Fitness Journey Today</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="FitnessGoalLabel" xml:space="preserve">
+    <value>Fitness Goal</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Send Message</value>
+  </data>
+  <data name="MessageSent" xml:space="preserve">
+    <value>Thank you! Your message has been sent successfully. We'll contact you soon.</value>
+  </data>
+  <data name="WhatsAppUs" xml:space="preserve">
+    <value>WhatsApp Us</value>
+  </data>
+  <data name="CallUs" xml:space="preserve">
+    <value>Call Us</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  
+  <!-- Fitness Goals -->
+  <data name="GoalWeightLoss" xml:space="preserve">
+    <value>Weight Loss</value>
+  </data>
+  <data name="GoalMuscleGain" xml:space="preserve">
+    <value>Muscle Gain</value>
+  </data>
+  <data name="GoalStrength" xml:space="preserve">
+    <value>Strength Training</value>
+  </data>
+  <data name="GoalGeneral" xml:space="preserve">
+    <value>General Fitness</value>
+  </data>
+  <data name="GoalOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  
+  <!-- Footer -->
+  <data name="FooterAbout" xml:space="preserve">
+    <value>Transform your body and unleash your power with Action Gym's world-class facilities and expert trainers.</value>
+  </data>
+  <data name="QuickLinks" xml:space="preserve">
+    <value>Quick Links</value>
+  </data>
+  <data name="ContactInfo" xml:space="preserve">
+    <value>Contact Info</value>
+  </data>
+  <data name="FollowUs" xml:space="preserve">
+    <value>Follow Us</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>All rights reserved.</value>
+  </data>
+  <data name="OpeningHours" xml:space="preserve">
+    <value>Opening Hours</value>
+  </data>
+  <data name="Weekdays" xml:space="preserve">
+    <value>Mon - Fri: 6:00 AM - 10:00 PM</value>
+  </data>
+  <data name="Weekends" xml:space="preserve">
+    <value>Sat - Sun: 8:00 AM - 8:00 PM</value>
+  </data>
+  
+  <!-- Gallery -->
+  <data name="Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  
+  <!-- BMI Recommendations -->
+  <data name="BMIRecommendUnderweight" xml:space="preserve">
+    <value>We recommend our Strength Training and Muscle Building program to help you gain healthy weight.</value>
+  </data>
+  <data name="BMIRecommendNormal" xml:space="preserve">
+    <value>Great! Maintain your fitness with our Strength Training or CrossFit programs.</value>
+  </data>
+  <data name="BMIRecommendOverweight" xml:space="preserve">
+    <value>Our Fat Loss Program combined with nutritional guidance can help you reach a healthy weight.</value>
+  </data>
+  <data name="BMIRecommendObese" xml:space="preserve">
+    <value>Our comprehensive Fat Loss Program with Personal Training is perfect for your transformation journey.</value>
+  </data>
+  
+  <!-- Misc UI -->
+  <data name="BackToTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="ToggleTheme" xml:space="preserve">
+    <value>Toggle Theme</value>
+  </data>
+  <data name="AddressText" xml:space="preserve">
+    <value>123 Fitness Street, City, State 12345</value>
+  </data>
+  <data name="PhoneText" xml:space="preserve">
+    <value>+20 (110) 031-2510</value>
+  </data>
+  <data name="EmailText" xml:space="preserve">
+    <value>abdelrhmankhafagyy@gmail.com</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  
+  <!-- Common -->
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+</root>

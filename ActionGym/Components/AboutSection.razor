@@ -1,0 +1,57 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+
+<section id="about" class="py-5 bg-body-secondary">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <!-- Text Content -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="mb-4">
+                    <h2 class="display-4 fw-bold mb-3">@L["AboutHeading"]</h2>
+                    <p class="text-warning fs-5 fw-semibold">@L["AboutSubtitle"]</p>
+                </div>
+                <p class="lead text-body-secondary mb-4">
+                    @L["AboutDescription"]
+                </p>
+                
+                <!-- Features Grid -->
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 p-3 bg-body rounded shadow-sm">
+                            <i class="bi bi-award-fill text-warning fs-2"></i>
+                            <span class="fw-semibold">@L["CertifiedTrainers"]</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 p-3 bg-body rounded shadow-sm">
+                            <i class="bi bi-gear-fill text-warning fs-2"></i>
+                            <span class="fw-semibold">@L["ModernEquipment"]</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 p-3 bg-body rounded shadow-sm">
+                            <i class="bi bi-calendar-check-fill text-warning fs-2"></i>
+                            <span class="fw-semibold">@L["FlexibleMemberships"]</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 p-3 bg-body rounded shadow-sm">
+                            <i class="bi bi-heart-fill text-warning fs-2"></i>
+                            <span class="fw-semibold">@L["MotivationalEnvironment"]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Image -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop" 
+                         alt="Gym Interior" 
+                         class="img-fluid rounded shadow-lg" 
+                         loading="lazy">
+                    @* <div class="position-absolute top-0 start-0 w-100 h-100 bg-warning bg-opacity-10 rounded"></div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

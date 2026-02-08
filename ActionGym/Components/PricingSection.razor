@@ -1,0 +1,103 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject ActionGym.Services.LanguageService LanguageService
+@using ActionGym.Models
+
+<section id="pricing" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold mb-3">@L["PricingHeading"]</h2>
+            <p class="lead text-body-secondary">@L["PricingSubtitle"]</p>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+            @foreach (var (plan, index) in Plans.Select((p, i) => (p, i)))
+            {
+                <div class="col" data-aos="fade-up" data-aos-delay="@((index * 100).ToString())">
+                    <PricingCard Plan="@plan" IsArabic="@LanguageService.IsArabic()" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<PricingPlanModel> Plans = new()
+    {
+        new() {
+            Name = "Basic",
+            NameAr = "أساسي",
+            Price = 49,
+            Period = "month",
+            PeriodAr = "شهر",
+            Features = new() {
+                "Access to gym equipment",
+                "Locker room access",
+                "Free Wi-Fi",
+                "1 guest pass per month"
+            },
+            FeaturesAr = new() {
+                "الوصول إلى معدات الجيم",
+                "الوصول إلى غرفة الخزائن",
+                "واي فاي مجاني",
+                "تصريح زائر واحد شهرياً"
+            },
+            IsPopular = false,
+            CtaText = "Select Plan",
+            CtaTextAr = "اختر الخطة"
+        },
+        new() {
+            Name = "Pro",
+            NameAr = "احترافي",
+            Price = 89,
+            Period = "month",
+            PeriodAr = "شهر",
+            Features = new() {
+                "All Basic features",
+                "Group fitness classes",
+                "2 personal training sessions",
+                "Nutrition consultation",
+                "Sauna & steam room",
+                "5 guest passes per month"
+            },
+            FeaturesAr = new() {
+                "جميع مزايا الأساسي",
+                "حصص اللياقة الجماعية",
+                "جلستان تدريب شخصي",
+                "استشارة تغذية",
+                "ساونا وغرفة بخار",
+                "5 تصاريح زائر شهرياً"
+            },
+            IsPopular = true,
+            CtaText = "Select Plan",
+            CtaTextAr = "اختر الخطة"
+        },
+        new() {
+            Name = "Elite",
+            NameAr = "نخبة",
+            Price = 139,
+            Period = "month",
+            PeriodAr = "شهر",
+            Features = new() {
+                "All Pro features",
+                "Unlimited personal training",
+                "Priority class booking",
+                "Exclusive member events",
+                "Sports massage (2x/month)",
+                "Unlimited guest passes",
+                "Dedicated locker"
+            },
+            FeaturesAr = new() {
+                "جميع مزايا الاحترافي",
+                "تدريب شخصي غير محدود",
+                "حجز حصص ذو أولوية",
+                "فعاليات حصرية للأعضاء",
+                "تدليك رياضي (مرتان/شهر)",
+                "تصاريح زوار غير محدودة",
+                "خزانة مخصصة"
+            },
+            IsPopular = false,
+            CtaText = "Select Plan",
+            CtaTextAr = "اختر الخطة"
+        }
+    };
+}

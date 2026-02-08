@@ -1,0 +1,48 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<ActionGym.Resources.AppStrings> L
+@inject IJSRuntime JS
+@using ActionGym.Models
+
+<div class="card h-100 shadow @(Plan.IsPopular ? "border-warning border-3 pricing-popular" : "border-0")">
+    @if (Plan.IsPopular)
+    {
+        <div class="card-header bg-warning text-dark text-center fw-bold">
+            <i class="bi bi-star-fill me-2"></i>
+            @L["MostPopular"]
+        </div>
+    }
+    <div class="card-body text-center p-4">
+        <h4 class="card-title fw-bold mb-3">
+            @(IsArabic ? Plan.NameAr : Plan.Name)
+        </h4>
+        <div class="mb-4">
+            <span class="display-4 fw-bold">$@Plan.Price</span>
+            <span class="text-body-secondary">@L["PerMonth"]</span>
+        </div>
+        <ul class="list-unstyled mb-4">
+            @for (int i = 0; i < (IsArabic ? Plan.FeaturesAr.Count : Plan.Features.Count); i++)
+            {
+                <li class="mb-3">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    @(IsArabic ? Plan.FeaturesAr[i] : Plan.Features[i])
+                </li>
+            }
+        </ul>
+        <button class="btn @(Plan.IsPopular ? "btn-warning" : "btn-outline-warning") w-100 fw-bold py-3"
+                @onclick="SelectPlan">
+            @(IsArabic ? Plan.CtaTextAr : Plan.CtaText)
+        </button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public PricingPlanModel Plan { get; set; } = new();
+    
+    [Parameter]
+    public bool IsArabic { get; set; }
+    
+    private async Task SelectPlan()
+    {
+        await JS.InvokeVoidAsync("scrollManager.scrollToSection", "contact");
+    }
+}
